@@ -156,10 +156,12 @@
         <input type="file" id="fileInput" accept="image/*,video/*" />
         <span class="name" id="srcName">サンプル：「虹の綱」</span>
         <button type="button" id="origBtn">👁 元画像を見る（押している間）</button>
+        <button type="button" id="shotBtn">📷 スクショを保存</button>
+        <span class="name" id="shotStatus"></span>
       </div>
       <div class="videobar" id="videoBar">
         <button type="button" id="videoToggle">⏸ 動画を一時停止</button>
-        <span class="name">動画を読み込みました。再生中の映像にエフェクトがかかっています。そのまま右の「WebM動画を録画」で書き出せます</span>
+        <span class="name">動画を読み込みました。再生中の映像にエフェクトがかかっています。そのまま右の「WebM動画を録画」で書き出せます。気に入った瞬間は「📷 スクショを保存」で静止画PNGとして残せます</span>
       </div>
       <p class="note">動画の作り方：① 上のボタン（またはドラッグ＆ドロップ）で動画ファイルを選ぶ → ② プリセットとモジュールでエフェクトを調整 → ③ 「書き出し」の録画ボタンで WebM 動画に。写真を選んだ場合は、波が動く映像として録画できます。<br>
       画像編集の流れ：① 画像ファイルを選ぶ → ② プリセットとモジュールでエフェクトを調整 → ③ 「PNG画像を保存」で保存（読み込んだ画像の解像度で書き出します）。プレビューを長押し、または「元画像を見る」を押している間は、エフェクトなしの元画像と見比べられます。</p>
@@ -834,6 +836,30 @@ document.getElementById("pngBtn").addEventListener("click", function(){
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   }, "image/png");
+});
+
+/* ---------- スクショ保存（今の画面をそのままPNGで残す） ---------- */
+var shotStatus = document.getElementById("shotStatus");
+document.getElementById("shotBtn").addEventListener("click", function(){
+  /* 「元画像を表示中」のときは、エフェクト適用後の画面を撮るため比較表示を切ってから1フレーム待つ */
+  if (showOriginal) setCompare(false);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      canvas.toBlob(function(blob){
+        if (!blob) { shotStatus.textContent = "スクショを保存できませんでした。"; return; }
+        var now = new Date();
+        function pad(n){ return (n < 10 ? "0" : "") + n; }
+        var name = "niji-screenshot-" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate())
+                 + "-" + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds()) + ".png";
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        shotStatus.textContent = "📷 スクショを保存しました：" + name;
+      }, "image/png");
+    });
+  });
 });
 
 /* ---------- 書き出し：WebM 録画 ---------- */
