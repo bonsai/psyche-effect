@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>サイケエフェクト</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
   :root{
     color-scheme: dark;
@@ -216,6 +217,24 @@
 
   <footer>WebGL ping-pong マルチパス描画 ／ 外部ライブラリなし・オフライン動作</footer>
 </div>
+
+<script>
+/* ============================================================
+   LIFF（LINE Mini App）対応
+   LIFF ID は未発行のためプレースホルダ（空）。
+   発行されたら LIFF_ID に値を入れるだけで有効化される。
+   空の間は初期化をスキップし、通常の Web ページとして動作する。
+   SDK が読み込めない環境（オフライン等）でもページは壊れない。
+   ============================================================ */
+const LIFF_ID = "";
+if (LIFF_ID && typeof window !== "undefined" && window.liff) {
+  window.liff
+    .init({ liffId: LIFF_ID })
+    .catch(function (err) {
+      console.warn("LIFF init failed:", err);
+    });
+}
+</script>
 
 <script>
 "use strict";
