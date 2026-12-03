@@ -8,6 +8,7 @@
 - `index.html` ― 本体。単一HTMLファイル（外部ライブラリ・CDN不使用、素のJS + WebGL）。
   サンプル画像（虹の綱）は base64 で埋め込み済みなので、オフラインでもそのまま開ける。
 - `wrangler.toml` ― Cloudflare Pages 用の最小設定（プロジェクト名と出力フォルダのみ）。
+- `works/psyche-minyo/` ― 作品「サイケ民謡」（民謡のボーンデータから生成したグラフィックのみの映像、本編 mp4・サムネイル・生成スクリプト・README）。2026-12-03 に bonsai/open-minyo から移転。
 - プレビュー用コピー: `~/workspace/your_files/psyche-effect/index.html`
 
 ## 使い方
