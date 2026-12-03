@@ -9,6 +9,19 @@ Muse は本人の LINE アカウントにログインしません。
 
 ---
 
+## 現在の状態（2026-12-03）
+
+- **LIFF ID は発行済み**：`2012966822-QrfFI5nR`
+  - プロバイダー：oshareco／LINE ログインチャネル名：サイケエフェクト
+  - LIFF URL：`https://liff.line.me/2012966822-QrfFI5nR`
+  - `index.html` の定数 `LIFF_ID` への組み込みも完了し、GitHub Pages に反映済み。
+- **チャネルは現在「Developing（開発中）」＝未公開。**
+- **残る操作は1つだけ**：本人が LINE Developers コンソールでチャネルを
+  「公開」に切り替えること（下記ステップ 4-1）。公開するまでは
+  チャネル管理者以外は LIFF を開けない。
+
+---
+
 ## 本人が LINE Developers コンソールでやる手順
 
 コンソール： https://developers.line.biz/console/
@@ -58,9 +71,9 @@ Muse は本人の LINE アカウントにログインしません。
   `https://liff.line.me/<LIFF ID>` として確定できる。
 - この URL を LINE のトークに貼れば、タップした人は LINE 内ブラウザで
   エディターがそのまま開く（通常の Web ページとして動作する）。
-- **有効化の作業（Muse 側）**：`index.html` の先頭付近にある
-  定数 `LIFF_ID`（現在は空）に受け取った LIFF ID を入れ、commit・push する。
-  それだけで LIFF 初期化が有効になる（下記「LIFF SDK」参照）。
+- **有効化の作業（Muse 側）は完了（2026-12-03）**：`index.html` の
+  定数 `LIFF_ID` に発行済み ID `2012966822-QrfFI5nR` を入れ、commit・push 済み。
+  GitHub Pages の公開ページにも反映を確認済み。
 - トークへの送信文面や、リッチメニュー／あいさつメッセージへの組み込みは、
   LIFF ID が確定してから Muse 側で準備できる。
 
@@ -69,9 +82,10 @@ Muse は本人の LINE アカウントにログインしません。
 - **組み込み済み（2026-12-03）。** `index.html` に LIFF SDK
   （ `https://static.line-scdn.net/liff/edge/2/sdk.js` ）を読み込み、
   定数 `LIFF_ID` が入っていれば `liff.init` する構造になっている。
-- 現在は LIFF ID 未発行のため `LIFF_ID` は空で、初期化はスキップされ、
-  通常の Web ページとして動作する。SDK が読み込めない環境でも
-  エフェクト機能・スクショ保存などの既存機能は壊れない。
+- LIFF ID は発行・組み込み済み（`2012966822-QrfFI5nR`）で、`liff.init` が
+  走る状態になっている。ただしチャネルが「開発中」の間は管理者以外開けない。
+  SDK が読み込めない環境でもエフェクト機能・スクショ保存などの
+  既存機能は壊れない。
 - プロフィール取得や shareTargetPicker 等の SDK 機能は未使用。
   使うことになったら、この初期化ブロックに足していく。
 
