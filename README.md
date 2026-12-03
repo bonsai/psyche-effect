@@ -1,4 +1,4 @@
-# 虹の橋動画エディター
+# サイケエフェクト
 
 写真・動画にサイケデリックな波動エフェクトをかけて、パラメータをいじりながら WebM 動画として書き出す Web エディター。
 土台は「サイケ波動エディター」（モジュラー方式の WebGL エフェクトエディター）で、こちらは動画書き出しを前面に出した版。
@@ -8,7 +8,7 @@
 - `index.html` ― 本体。単一HTMLファイル（外部ライブラリ・CDN不使用、素のJS + WebGL）。
   サンプル画像（虹の綱）は base64 で埋め込み済みなので、オフラインでもそのまま開ける。
 - `wrangler.toml` ― Cloudflare Pages 用の最小設定（プロジェクト名と出力フォルダのみ）。
-- プレビュー用コピー: `~/workspace/your_files/niji-no-hashi-editor/index.html`
+- プレビュー用コピー: `~/workspace/your_files/psyche-effect/index.html`
 
 ## 使い方
 
@@ -24,24 +24,24 @@
 
 ### 方法A：wrangler コマンドでデプロイ
 
-このフォルダ（`niji-no-hashi-editor`）を TOY に置いて、そのフォルダでコマンドプロンプト／PowerShell を開き：
+このフォルダ（`psyche-effect`）を TOY に置いて、そのフォルダでコマンドプロンプト／PowerShell を開き：
 
 ```bat
 :: 初回のみログイン（ブラウザが開くので Cloudflare アカウントで承認する）
 npx wrangler login
 
 :: デプロイ（このフォルダごと公開）
-npx wrangler pages deploy . --project-name niji-no-hashi-editor
+npx wrangler pages deploy . --project-name psyche-effect
 ```
 
 - 初回実行時は「プロジェクトを作成しますか？」という趣旨の確認（Create a new project?）が出るので、そのまま進める（Yes）。
-- 成功すると `https://niji-no-hashi-editor.pages.dev` のような URL が発行される。
+- 成功すると `https://psyche-effect.pages.dev` のような URL が発行される。
 - 2回目以降は同じコマンドで再デプロイ（更新）できる。`wrangler.toml` があるのでプロジェクト名の指定は省略してもよい。
 
 ### 方法B：ダッシュボードへドラッグ＆ドロップ
 
 1. Cloudflare ダッシュボード → 「Workers & Pages」→「Create application」→「Pages」→「Upload assets」。
-2. プロジェクト名に `niji-no-hashi-editor` を入れて、`index.html` をドラッグ＆ドロップ（またはこのフォルダごとアップロード）。
+2. プロジェクト名に `psyche-effect` を入れて、`index.html` をドラッグ＆ドロップ（またはこのフォルダごとアップロード）。
 3. 「Deploy site」で公開。更新時は同じプロジェクトで「Create deployment」から新しい `index.html` を上げ直す。
 
 ## 備考
@@ -49,3 +49,7 @@ npx wrangler pages deploy . --project-name niji-no-hashi-editor
 - 動画書き出しは `canvas.captureStream` + `MediaRecorder` の WebM 形式。ブラウザによっては未対応の場合がある（Chrome / Edge / Firefox で動作）。
 - 処理解像度はソースの実寸（幅は最大 1280px に制限）。
 - 動画ソースを録画するときは、録画ボタンを押した時点でソース動画を先頭から再生し直して同期させる。
+
+## LINE（LIFF）公開
+
+LINE（LIFF）公開は LIFF公開手順.md 参照。

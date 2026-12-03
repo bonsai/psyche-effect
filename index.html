@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>虹の橋動画エディター</title>
+<title>サイケエフェクト</title>
 <style>
   :root{
     color-scheme: dark;
@@ -135,7 +135,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>虹の橋<span class="wave">動画</span>エディター</h1>
+    <h1>サイケ<span class="wave">エフェクト</span></h1>
     <p>動画に波をかけて、虹の橋を架ける。モジュールを積んで、順番を入れ替えて、パラメータをいじったら、そのまま WebM 動画で書き出し。写真にも使えます。</p>
   </header>
   <div class="spectrum" aria-hidden="true"></div>
@@ -204,7 +204,7 @@
           <button type="button" class="rec" id="recBtn">● WebM動画を録画</button>
         </div>
         <div class="rec-status" id="recStatus" role="status"></div>
-        <a class="dl-link" id="dlLink" download="niji-no-hashi.webm">⬇ 録画した動画をダウンロード</a>
+        <a class="dl-link" id="dlLink" download="psyche-effect.webm">⬇ 録画した動画をダウンロード</a>
         <div class="export-grid" style="margin-top:10px;">
           <button type="button" id="pngBtn">🖼 PNG画像を保存</button>
         </div>
@@ -220,7 +220,7 @@
 <script>
 "use strict";
 /* ============================================================
-   虹の橋動画エディター（土台：サイケ波動エディター）
+   サイケエフェクト（土台：サイケ波動エディター）
    Hydra / PureData 的モジュラーチェーン：
    モジュール1つ = フラグメントシェーダーのパス1つ。
    ping-pong フレームバッファで順に適用し、最後に画面へ描く。
@@ -832,7 +832,7 @@ document.getElementById("pngBtn").addEventListener("click", function(){
     if (!blob) return;
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "niji-no-hashi.png";
+    a.download = "psyche-effect.png";
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   }, "image/png");
