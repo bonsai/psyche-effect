@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0e0e12" />
 <link rel="icon" href="data:," />
 <title>サイケエフェクト</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -21,15 +22,18 @@
     --danger:#ff5d73;
     --radius:10px;
   }
-  *{ box-sizing:border-box; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; padding:0; }
   body{
     background:var(--bg);
     color:var(--text);
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
     -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+    overscroll-behavior-y:none;
   }
-  button, select, input[type="file"]{ min-height:2.25rem; }
+  button, select, label, input, a{ touch-action:manipulation; }
+  button, select, input[type="file"]{ min-height:2.75rem; }
   button{
     font:inherit; font-size:.85rem; cursor:pointer;
     background:var(--panel2); color:var(--text);
@@ -42,10 +46,16 @@
   button.primary{ background:var(--accent); color:#171106; border-color:var(--accent); font-weight:700; }
   button.rec{ background:var(--danger); border-color:var(--danger); color:#fff; font-weight:700; }
   select{
-    font:inherit; font-size:.9rem; background:var(--panel2); color:var(--text);
+    font:inherit; font-size:1rem; background:var(--panel2); color:var(--text);
     border:1px solid var(--line); border-radius:8px; padding:.3rem .5rem;
   }
-  .wrap{ max-width:1060px; margin:0 auto; padding:14px 14px 48px; }
+  .wrap{ max-width:1060px; margin:0 auto;
+    padding:14px 14px 48px;
+    padding-top:max(14px, env(safe-area-inset-top));
+    padding-right:max(14px, env(safe-area-inset-right));
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+    padding-left:max(14px, env(safe-area-inset-left));
+  }
   header.top{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin:2px 0 10px; }
   header.top h1{ font-size:1.35rem; margin:0; letter-spacing:.02em; }
   header.top h1 .wave{ color:var(--accent); }
@@ -65,7 +75,7 @@
     min-height:220px; overflow:hidden; position:relative;
   }
   .stage.drag{ outline:2px dashed var(--accent2); outline-offset:-8px; }
-  canvas#gl{ display:block; max-width:100%; max-height:72vh; width:auto; height:auto; }
+  canvas#gl{ display:block; max-width:100%; max-height:72vh; max-height:72dvh; width:auto; height:auto; touch-action:pan-y; }
   .stage .drop-hint{
     position:absolute; inset:auto 10px 10px 10px; text-align:center;
     font-size:.78rem; color:var(--muted); background:rgba(10,10,14,.72);
@@ -108,15 +118,15 @@
   .mod-head{ display:flex; align-items:center; gap:6px; }
   .mod-head .dot{ width:10px; height:10px; border-radius:50%; flex:none; }
   .mod-head .title{ font-weight:700; font-size:.92rem; flex:1; min-width:0; }
-  .mod-head .iconbtn{ padding:.2rem .5rem; font-size:.85rem; line-height:1; min-width:2.25rem; }
+  .mod-head .iconbtn{ padding:.2rem .5rem; font-size:.85rem; line-height:1; min-width:2.75rem; }
   .mod-head .del{ color:var(--danger); }
-  .mod-head label.enable{ display:flex; align-items:center; min-height:2.25rem; padding:0 2px; cursor:pointer; }
+  .mod-head label.enable{ display:flex; align-items:center; min-height:2.75rem; padding:0 2px; cursor:pointer; }
   .mod-head input[type="checkbox"]{ width:20px; height:20px; accent-color:var(--accent2); cursor:pointer; }
   .params{ margin-top:8px; display:grid; gap:8px; }
   .param{ display:grid; grid-template-columns:6.2em 1fr 3.4em; align-items:center; gap:8px; }
   .param label{ font-size:.8rem; color:var(--muted); }
   .param output{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; text-align:right; }
-  input[type="range"]{ width:100%; min-height:2rem; accent-color:var(--accent); cursor:pointer; }
+  input[type="range"]{ width:100%; min-height:2.75rem; accent-color:var(--accent); cursor:pointer; }
   .empty-chain{ color:var(--muted); font-size:.85rem; border:1px dashed var(--line); border-radius:var(--radius); padding:14px; text-align:center; }
 
   .export-grid{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
@@ -595,6 +605,9 @@ function loadVideoFile(file){
   if (videoEl) { videoEl.pause(); URL.revokeObjectURL(videoEl.src); }
   videoEl = document.createElement("video");
   videoEl.muted = true; videoEl.loop = true; videoEl.playsInline = true;
+  videoEl.setAttribute("playsinline", "");
+  videoEl.setAttribute("webkit-playsinline", "");
+  videoEl.preload = "auto";
   videoEl.src = URL.createObjectURL(file);
   isVideo = true; videoReady = false;
   videoEl.addEventListener("loadedmetadata", function(){
